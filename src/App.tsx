@@ -36,6 +36,7 @@ import Footer from './components/Footer';
 import ProjectPage, { DEFAULT_PROJECTS } from './components/ProjectPage';
 import { motion, AnimatePresence } from 'motion/react';
 import { attributionMessage, trackMetaEvent } from './lib/metaPixel';
+import { trackWhatsAppClick } from './lib/googleAds';
 
 import coverPhoto from './assets/images/cctv cove photo.png';
 import editedBannerDome from './assets/images/edited banner dome.png';
@@ -410,6 +411,7 @@ export default function App() {
 📝 DETAILS: ${quickContactMsg || 'Interested in onsite survey.'}${attributionMessage()}`
     );
     const url = `https://wa.me/601133901688?text=${encodedMessage}`;
+    trackWhatsAppClick();
     trackMetaEvent('Lead', {
       content_name: 'Inspection Request Form',
       content_category: 'Site Survey',
