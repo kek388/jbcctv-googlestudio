@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ShieldCheck, X, Facebook, Instagram } from 'lucide-react';
 import { attributionMessage, trackMetaEvent } from '../lib/metaPixel';
+import { trackWhatsAppClick } from '../lib/googleAds';
 
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -21,6 +22,7 @@ export default function WhatsAppButton() {
     });
     const rawMessage = `Hello JB CCTV Security! I am browsing your website and would like to consult with a specialist on security systems for my property.${attributionMessage()}`;
     const url = `https://wa.me/601133901688?text=${encodeURIComponent(rawMessage)}`;
+    trackWhatsAppClick();
     try {
       if (typeof window !== 'undefined') {
         const win = window.open(url, '_blank');
